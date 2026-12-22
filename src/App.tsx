@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { brand } from './content';
+import { Faq } from './sections/Faq';
 import { Plans } from './sections/Plans';
 import { Roasts } from './sections/Roasts';
 import { Subscribe, type Order } from './sections/Subscribe';
+import { Testimonials } from './sections/Testimonials';
 
 /* Marks where a later build step lands, at roughly the size it will take. */
 function Reserved({ step, children, height }: { step: number; children: string; height: number }) {
@@ -70,19 +72,8 @@ export function App() {
         <Plans onChoose={(plan) => update({ plan })} />
         <Subscribe order={order} onOrder={update} />
 
-        <section className="section section--flush" id="reviews">
-          <div className="container">
-            <h2>From the breakfast table</h2>
-            <Reserved step={3} height={340}>Testimonials, adapted from 21st</Reserved>
-          </div>
-        </section>
-
-        <section className="section section--flush" id="questions">
-          <div className="container split split--faq">
-            <h2>Before you order</h2>
-            <Reserved step={3} height={400}>FAQ accordion, adapted from 21st</Reserved>
-          </div>
-        </section>
+        <Testimonials />
+        <Faq />
       </main>
 
       <footer className="footer">

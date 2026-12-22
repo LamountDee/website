@@ -28,3 +28,21 @@ export const bagCount = (n: number) => `${n} ${n === 1 ? 'bag' : 'bags'}`;
 
 /* Where the subscription form posts. Empty until there is a backend. */
 export const subscribeEndpoint = '';
+
+/* Placeholders, not real customers. Replace each one with a quote you have
+   permission to use, or remove the Testimonials section until you do. */
+export const testimonials = [
+  { quote: 'A quote about the taste goes here: which roast they keep choosing, and how they brew it.', name: 'Customer name', detail: 'Town, and the plan they are on' },
+  { quote: 'A quote about delivery goes here: did the new bag turn up before the old one ran out?', name: 'Customer name', detail: 'Town, and the plan they are on' },
+  { quote: 'A quote about changing a plan goes here: skipping a week away, or adding bags for guests.', name: 'Customer name', detail: 'Town, and the plan they are on' },
+];
+
+/* The answers on delivery and cancelling state sample terms. Check them
+   against your real ones. */
+export const faqs = [
+  { question: 'Which grind should I pick?', answer: 'Choose whole bean if you have a grinder, because it keeps its flavour longer. Otherwise match the grind to your brewer: espresso, filter or cafetiere.' },
+  { question: 'When does my first bag arrive?', answer: 'We roast it after you order, then post it. You get an email the day it leaves, and later bags follow the schedule you chose.' },
+  { question: 'Can I skip a delivery or cancel?', answer: 'Yes, either one, whenever you like. There is no minimum number of deliveries.' },
+  { question: 'Can I switch roasts?', answer: 'Yes. Change the roast, the grind or the number of bags, and the next delivery follows.' },
+  { question: 'How should I store it?', answer: 'Keep the bag sealed, somewhere cool, dry and dark. Leave it out of the fridge, where coffee picks up damp and other smells.' },
+];
