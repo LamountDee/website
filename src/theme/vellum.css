@@ -90,7 +90,7 @@
     --font-size-2xs: var(--_scaled-font-size-2xs);
     --_scaled-font-size-xs: min(calc(0.6875rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));
     --font-size-xs: var(--_scaled-font-size-xs);
-    --_scaled-font-size-sm: min(calc(0.8125rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));
+    --_scaled-font-size-sm: min(calc(0.875rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));
     --font-size-sm: var(--_scaled-font-size-sm);
     --_scaled-font-size-base: min(calc(1rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));
     --font-size-base: var(--_scaled-font-size-base);
@@ -178,6 +178,10 @@
     --focus-outline-offset: 2px;
     --size-element-md: 44px;
     --size-element-lg: 48px;
+    --shadow-low: none;
+    --ease-standard: var(--ease-out);
+    --ease-entrance: var(--ease-out);
+    --ease-move: var(--ease-out);
     --radius-inner: 2px;
     --radius-element: 2px;
     --radius-container: 2px;
@@ -325,6 +329,10 @@
   .astryx-segmented-control-item[data-selected="selected"] {
     background-color: var(--color-accent);
     color: var(--color-accent-ink);
+  }
+
+  .astryx-form-layout {
+    gap: var(--space-lg);
   }
 
   .astryx-table-header-cell {

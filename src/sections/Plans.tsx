@@ -22,7 +22,7 @@ export function Plans({ onChoose }: { onChoose: (planId: string) => void }) {
       <div className="container">
         <div className="head">
           <h2>How much do you drink?</h2>
-          <p className="lead">Every plan can be paused, changed or cancelled.</p>
+          <p className="lead">Every plan can be paused, changed or cancelled</p>
         </div>
 
         <div className="plans-table">

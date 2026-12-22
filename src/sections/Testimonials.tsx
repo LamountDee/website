@@ -1,18 +1,11 @@
 import { useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
+import { Icon } from '@astryxdesign/core/Icon';
 import { testimonials } from '../content';
 
 /* Adapted from "Editorial Testimonial" by jatin-yadav05 on 21st.dev:
    https://21st.dev/@jatin-yadav05/components/editorial-testimonial
    Kept: one large quote, line markers, previous and next. */
-function Chevron({ back = false }: { back?: boolean }) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d={back ? 'M12.5 4 6.5 10l6 6' : 'm7.5 4 6 6-6 6'} stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
 export function Testimonials() {
   const [active, setActive] = useState(0);
   const count = testimonials.length;
@@ -49,8 +42,8 @@ export function Testimonials() {
               ))}
             </div>
             <div className="quotes__steps">
-              <Button size="lg" isIconOnly label="Previous quote" icon={<Chevron back />} onClick={() => step(-1)} />
-              <Button size="lg" isIconOnly label="Next quote" icon={<Chevron />} onClick={() => step(1)} />
+              <Button size="lg" isIconOnly label="Previous quote" icon={<Icon icon="chevronLeft" size="sm" />} onClick={() => step(-1)} />
+              <Button size="lg" isIconOnly label="Next quote" icon={<Icon icon="chevronRight" size="sm" />} onClick={() => step(1)} />
             </div>
           </div>
         </div>

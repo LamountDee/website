@@ -21,7 +21,7 @@ export const vellumTheme = {
     "--font-size-3xs": "0.5rem",
     "--font-size-2xs": "0.5625rem",
     "--font-size-xs": "0.6875rem",
-    "--font-size-sm": "0.8125rem",
+    "--font-size-sm": "0.875rem",
     "--font-size-base": "1rem",
     "--font-size-lg": "1.1875rem",
     "--font-size-xl": "1.4375rem",
@@ -101,6 +101,10 @@ export const vellumTheme = {
     "--focus-outline-offset": "2px",
     "--size-element-md": "44px",
     "--size-element-lg": "48px",
+    "--shadow-low": "none",
+    "--ease-standard": "var(--ease-out)",
+    "--ease-entrance": "var(--ease-out)",
+    "--ease-move": "var(--ease-out)",
     "--radius-inner": "2px",
     "--radius-element": "2px",
     "--radius-container": "2px",
@@ -228,6 +232,11 @@ export const vellumTheme = {
       "selected": {
         "backgroundColor": "var(--color-accent)",
         "color": "var(--color-accent-ink)"
+      }
+    },
+    "form-layout": {
+      "base": {
+        "gap": "var(--space-lg)"
       }
     },
     "table-header-cell": {

@@ -1,9 +1,10 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
+import { Icon } from '@astryxdesign/core/Icon';
 import { faqs } from '../content';
 
 /* Adapted from "FAQ Accordion Section" by kedhareswer on 21st.dev:
    https://21st.dev/@kedhareswer/components/slit-type-faq
-   Kept: colour floods the open row, plus turns to a cross, arrow keys move
+   Kept: the open row changes surface, plus turns to a cross, arrow keys move
    between questions. */
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
@@ -38,9 +39,7 @@ export function Faq() {
                     onKeyDown={(e) => onKey(e, i)}
                   >
                     {f.question}
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M12 2v20M2 12h20" stroke="currentColor" strokeWidth="1.5" />
-                    </svg>
+                    <Icon icon="close" size="sm" className="faq__icon" />
                   </button>
                 </h3>
                 <div className="faq__panel" id={`faq-a${i}`} role="region" aria-labelledby={`faq-q${i}`}>

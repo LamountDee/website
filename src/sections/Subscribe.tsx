@@ -57,7 +57,7 @@ export function Subscribe({ order, onOrder }: { order: Order; onOrder: (next: Pa
           <h2>Build your subscription</h2>
           <div aria-live="polite" className="order__summary">
             <p className="order__line">
-              {bagCount(plan.bags)} of {order.roast}, {grind === 'Whole bean' ? 'whole bean' : `ground for ${grind.toLowerCase()}`}, {interval.phrase}.
+              {bagCount(plan.bags)} of {order.roast}, {grind === 'Whole bean' ? 'whole bean' : `ground for ${grind.toLowerCase()}`}, {interval.phrase}
             </p>
             <p className="order__price">{money(plan.price)}</p>
             <p>per delivery</p>

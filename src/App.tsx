@@ -32,7 +32,7 @@ export function App() {
           <div className="container hero__grid">
             <div className="hero__text">
               <h1>Fresh coffee before the last bag ends</h1>
-              <p className="lead">Choose your roast and how often it arrives. Skip any time.</p>
+              <p className="lead">Choose your roast and how often it arrives, and skip any time</p>
               <div className="actions">
                 <Button variant="primary" size="lg" label="Build your subscription" href="#build" />
                 <Button size="lg" label="Compare plans" href="#plans" />
@@ -52,7 +52,7 @@ export function App() {
           <div className="container split">
             <div className="split__text">
               <h2>Roasted, cooled, posted</h2>
-              <p className="lead">Each batch is roasted to order, so your bag never waits on a shelf.</p>
+              <p className="lead">Each batch is roasted to order, so your bag never waits on a shelf</p>
             </div>
             <figure className="split__photo" data-slot="roasting">
               <img

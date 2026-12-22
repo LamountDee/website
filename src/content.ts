@@ -32,9 +32,9 @@ export const subscribeEndpoint = '';
 /* Placeholders, not real customers. Replace each one with a quote you have
    permission to use, or remove the Testimonials section until you do. */
 export const testimonials = [
-  { quote: 'A quote about the taste goes here: which roast they keep choosing, and how they brew it.', name: 'Customer name', detail: 'Town, and the plan they are on' },
-  { quote: 'A quote about delivery goes here: did the new bag turn up before the old one ran out?', name: 'Customer name', detail: 'Town, and the plan they are on' },
-  { quote: 'A quote about changing a plan goes here: skipping a week away, or adding bags for guests.', name: 'Customer name', detail: 'Town, and the plan they are on' },
+  { quote: '[Quote about the taste: which roast they keep choosing, and how they brew it]', name: '[Customer name]', detail: '[Town, and the plan they are on]' },
+  { quote: '[Quote about delivery: did the new bag turn up before the old one ran out]', name: '[Customer name]', detail: '[Town, and the plan they are on]' },
+  { quote: '[Quote about changing a plan: skipping a week away, or adding bags for guests]', name: '[Customer name]', detail: '[Town, and the plan they are on]' },
 ];
 
 /* The answers on delivery and cancelling state sample terms. Check them
