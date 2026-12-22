@@ -1,0 +1,3 @@
+/* Page base sits above the Astryx reset and below its components, so plain
+   element rules (links, headings) never restyle a component. */
+@layer reset, page-base, astryx-base, astryx-theme;
