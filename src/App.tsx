@@ -1,4 +1,9 @@
-import { brand, roasts } from './content';
+import { useState } from 'react';
+import { Button } from '@astryxdesign/core/Button';
+import { brand } from './content';
+import { Plans } from './sections/Plans';
+import { Roasts } from './sections/Roasts';
+import { Subscribe, type Order } from './sections/Subscribe';
 
 /* Marks where a later build step lands, at roughly the size it will take. */
 function Reserved({ step, children, height }: { step: number; children: string; height: number }) {
@@ -11,6 +16,9 @@ function Reserved({ step, children, height }: { step: number; children: string; 
 }
 
 export function App() {
+  const [order, setOrder] = useState<Order>({ plan: 'two', roast: 'Morning' });
+  const update = (next: Partial<Order>) => setOrder((o) => ({ ...o, ...next }));
+
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -31,29 +39,15 @@ export function App() {
               <h1>Fresh coffee before the last bag ends</h1>
               <p className="lead">Choose your roast and how often it arrives. Skip any time.</p>
               <div className="actions">
-                <a className="btn btn--primary" href="#build">Build your subscription</a>
-                <a className="btn" href="#plans">Compare plans</a>
+                <Button variant="primary" size="lg" label="Build your subscription" href="#build" />
+                <Button size="lg" label="Compare plans" href="#plans" />
               </div>
             </div>
             <Reserved step={4} height={520}>Hairline figure that follows the cursor</Reserved>
           </div>
         </section>
 
-        <section className="section" id="roasts">
-          <div className="container">
-            <h2>Three roasts, all year</h2>
-            <ul className="roasts">
-              {roasts.map((r) => (
-                <li key={r.name}>
-                  <p className="roasts__name">{r.name}</p>
-                  <h3>{r.level}</h3>
-                  <p>{r.taste}</p>
-                  <p className="roasts__brew">{r.brew}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Roasts onChoose={(roast) => update({ roast })} />
 
         <section className="section section--flush">
           <div className="container split">
@@ -73,25 +67,8 @@ export function App() {
           </div>
         </section>
 
-        <section className="band fibre" id="plans">
-          <div className="container">
-            <div className="head">
-              <h2>Pick a pace</h2>
-              <p className="lead">Every plan can be paused, changed or cancelled.</p>
-            </div>
-            <Reserved step={2} height={380}>Astryx pricing table, three plans</Reserved>
-          </div>
-        </section>
-
-        <section className="section" id="build">
-          <div className="container split split--form">
-            <div className="split__text">
-              <h2>Build your subscription</h2>
-              <p className="lead">Four choices, and your first bag is on its way.</p>
-            </div>
-            <Reserved step={2} height={460}>Astryx form: roast, grind, frequency, email</Reserved>
-          </div>
-        </section>
+        <Plans onChoose={(plan) => update({ plan })} />
+        <Subscribe order={order} onOrder={update} />
 
         <section className="section section--flush" id="reviews">
           <div className="container">
