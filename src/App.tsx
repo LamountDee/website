@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { brand } from './content';
 import { Faq } from './sections/Faq';
@@ -7,15 +7,8 @@ import { Roasts } from './sections/Roasts';
 import { Subscribe, type Order } from './sections/Subscribe';
 import { Testimonials } from './sections/Testimonials';
 
-/* Marks where a later build step lands, at roughly the size it will take. */
-function Reserved({ step, children, height }: { step: number; children: string; height: number }) {
-  return (
-    <div className="reserved" style={{ minHeight: height }}>
-      <p>{children}</p>
-      <p>Step {step}</p>
-    </div>
-  );
-}
+/* Loaded on its own, so the drawing never holds up the headline or buttons. */
+const SieveFigure = lazy(() => import('./sections/SieveFigure'));
 
 export function App() {
   const [order, setOrder] = useState<Order>({ plan: 'two', roast: 'Morning' });
@@ -45,7 +38,11 @@ export function App() {
                 <Button size="lg" label="Compare plans" href="#plans" />
               </div>
             </div>
-            <Reserved step={4} height={520}>Hairline figure that follows the cursor</Reserved>
+            <div className="hero__figure">
+              <Suspense fallback={null}>
+                <SieveFigure />
+              </Suspense>
+            </div>
           </div>
         </section>
 

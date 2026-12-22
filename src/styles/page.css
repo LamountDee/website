@@ -24,6 +24,9 @@ h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
 .hero .lead { margin-top: var(--space-lg); max-width: 34ch; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
 
+.hero__figure { aspect-ratio: 5 / 4; --hairline-plate: var(--color-paper); --hairline-hi: var(--color-accent); --hairline-edge: var(--color-ink); --hairline-mid: var(--color-muted); --hairline-lo: var(--color-rule); --hairline-stroke: 1.4; }
+.hero__figure svg { overflow: visible; transform: scale(1.5); pointer-events: none; }
+
 .section { padding-block: var(--section-gap); }
 .section--flush { padding-top: 0; }
 .band { padding-block: var(--section-gap-s); background: var(--color-paper-2); color: var(--color-ink); }
@@ -90,10 +93,6 @@ h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
 .faq__item[data-open="true"] .faq__clip { visibility: visible; }
 .faq__answer { max-width: 60ch; margin-left: calc((100% - var(--space-2xl)) * 5 / 12 + var(--space-2xl)); padding-bottom: var(--space-xl); font-size: var(--text-lead); line-height: 1.45; }
 
-/* build scaffolding: removed as each step lands */
-.reserved { display: grid; place-content: center; gap: var(--space-2xs); padding: var(--space-lg); border: 1px dashed var(--color-muted); border-radius: var(--radius-card); text-align: center; color: var(--color-muted); }
-.reserved p:first-child { color: var(--color-ink); font-weight: 500; }
-
 .footer { padding-block: var(--space-2xl); border-top: var(--rule-double) double var(--color-ink-2); }
 .footer__mast { font: 600 clamp(3rem, 12vw, 11rem)/0.9 var(--font-display); letter-spacing: var(--tracking-display); }
 .footer nav { display: flex; flex-wrap: wrap; column-gap: var(--space-xl); margin-top: var(--space-xl); }
@@ -106,6 +105,8 @@ h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
 
 @media (max-width: 60rem) {
   .hero { min-height: 0; }
+  .hero__figure { width: 100%; max-width: 30rem; margin-inline: auto; }
+  .hero__figure svg { transform: scale(1.35); }
   .hero__grid, .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .roasts { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .faq__answer { margin-left: 0; }
