@@ -61,10 +61,15 @@ export function App() {
               <h2>Roasted, cooled, posted</h2>
               <p className="lead">Each batch is roasted to order, so your bag never waits on a shelf.</p>
             </div>
-            <div className="reserved split__photo">
-              <p>Photograph: beans in the cooling tray</p>
-              <p>Waiting on your photos or access to the photo library</p>
-            </div>
+            <figure className="split__photo" data-slot="roasting">
+              <img
+                src="/cooling-tray-960.jpg"
+                width="960"
+                height="674"
+                loading="lazy"
+                alt="Roasted coffee beans swept round a steel cooling tray by its paddle arm"
+              />
+            </figure>
           </div>
         </section>
 
@@ -112,6 +117,10 @@ export function App() {
             <a href="#build">Subscribe</a>
             <a href="#questions">Questions</a>
           </nav>
+          <p className="footer__credit">
+            Photograph: <a href="https://commons.wikimedia.org/wiki/File:Cooling_time_for_coffee.jpg">Jameswasswa</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, warmed in tone
+          </p>
         </div>
       </footer>
     </>
